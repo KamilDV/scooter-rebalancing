@@ -1,0 +1,449 @@
+{
+  "scenario": {
+    "name": "Unreachable",
+    "seed": 42,
+    "period": "Morning",
+    "deadline": 180,
+    "zones": [
+      {
+        "id": "Z01",
+        "name": "West End",
+        "kind": "Residential",
+        "x": 0.03,
+        "y": -0.11,
+        "size": 0.961,
+        "current": 51,
+        "target": 38
+      },
+      {
+        "id": "Z02",
+        "name": "North Campus",
+        "kind": "University",
+        "x": 1.5,
+        "y": -0.07,
+        "size": 0.913,
+        "current": 12,
+        "target": 12
+      },
+      {
+        "id": "Z03",
+        "name": "Union Station",
+        "kind": "Transport hub",
+        "x": 3.16,
+        "y": 0.04,
+        "size": 0.93,
+        "current": 20,
+        "target": 20
+      },
+      {
+        "id": "Z04",
+        "name": "East Metro",
+        "kind": "Metro station",
+        "x": 4.74,
+        "y": -0.1,
+        "size": 1.131,
+        "current": 25,
+        "target": 25
+      },
+      {
+        "id": "Z05",
+        "name": "Civic Square",
+        "kind": "Business center",
+        "x": 6.18,
+        "y": -0.11,
+        "size": 1.044,
+        "current": 14,
+        "target": 14
+      },
+      {
+        "id": "Z06",
+        "name": "Market Hall",
+        "kind": "Shopping mall",
+        "x": 0.21,
+        "y": 1.45,
+        "size": 1.033,
+        "current": 9,
+        "target": 9
+      },
+      {
+        "id": "Z07",
+        "name": "River Park",
+        "kind": "Park",
+        "x": 1.72,
+        "y": 1.38,
+        "size": 0.901,
+        "current": 4,
+        "target": 4
+      },
+      {
+        "id": "Z08",
+        "name": "Theatre Row",
+        "kind": "Entertainment",
+        "x": 3.42,
+        "y": 1.46,
+        "size": 1.069,
+        "current": 5,
+        "target": 5
+      },
+      {
+        "id": "Z09",
+        "name": "Oak Gardens",
+        "kind": "Residential",
+        "x": 4.86,
+        "y": 1.47,
+        "size": 0.899,
+        "current": 35,
+        "target": 35
+      },
+      {
+        "id": "Z10",
+        "name": "Tech Quarter",
+        "kind": "Business center",
+        "x": 6.55,
+        "y": 1.33,
+        "size": 0.964,
+        "current": 0,
+        "target": 13
+      }
+    ],
+    "roads": [
+      {
+        "id": "R01",
+        "u": "Z01",
+        "v": "Z02",
+        "km": 1.74,
+        "base": 4.268,
+        "multiplier": 1.35,
+        "blocked": false
+      },
+      {
+        "id": "R02",
+        "u": "Z01",
+        "v": "Z06",
+        "km": 1.72,
+        "base": 3.146,
+        "multiplier": 1.45,
+        "blocked": false
+      },
+      {
+        "id": "R03",
+        "u": "Z01",
+        "v": "Z07",
+        "km": 2.75,
+        "base": 5.602,
+        "multiplier": 1.3,
+        "blocked": false
+      },
+      {
+        "id": "R04",
+        "u": "Z02",
+        "v": "Z03",
+        "km": 1.73,
+        "base": 3.047,
+        "multiplier": 1.4,
+        "blocked": false
+      },
+      {
+        "id": "R05",
+        "u": "Z02",
+        "v": "Z07",
+        "km": 1.75,
+        "base": 4.102,
+        "multiplier": 1.22,
+        "blocked": false
+      },
+      {
+        "id": "R06",
+        "u": "Z03",
+        "v": "Z04",
+        "km": 1.9,
+        "base": 4.729,
+        "multiplier": 1.35,
+        "blocked": false
+      },
+      {
+        "id": "R07",
+        "u": "Z03",
+        "v": "Z08",
+        "km": 1.63,
+        "base": 4.514,
+        "multiplier": 1.45,
+        "blocked": false
+      },
+      {
+        "id": "R08",
+        "u": "Z03",
+        "v": "Z09",
+        "km": 2.45,
+        "base": 5.598,
+        "multiplier": 1.3,
+        "blocked": false
+      },
+      {
+        "id": "R09",
+        "u": "Z04",
+        "v": "Z05",
+        "km": 1.72,
+        "base": 4.061,
+        "multiplier": 1.4,
+        "blocked": false
+      },
+      {
+        "id": "R10",
+        "u": "Z04",
+        "v": "Z09",
+        "km": 1.89,
+        "base": 4.373,
+        "multiplier": 1.22,
+        "blocked": false
+      },
+      {
+        "id": "R11",
+        "u": "Z05",
+        "v": "Z10",
+        "km": 1.74,
+        "base": 2.963,
+        "multiplier": 1.35,
+        "blocked": true
+      },
+      {
+        "id": "R12",
+        "u": "Z06",
+        "v": "Z07",
+        "km": 1.61,
+        "base": 3.192,
+        "multiplier": 1.45,
+        "blocked": false
+      },
+      {
+        "id": "R13",
+        "u": "Z07",
+        "v": "Z08",
+        "km": 1.76,
+        "base": 3.375,
+        "multiplier": 1.3,
+        "blocked": false
+      },
+      {
+        "id": "R14",
+        "u": "Z08",
+        "v": "Z09",
+        "km": 1.51,
+        "base": 2.974,
+        "multiplier": 1.4,
+        "blocked": false
+      },
+      {
+        "id": "R15",
+        "u": "Z09",
+        "v": "Z10",
+        "km": 1.96,
+        "base": 4.056,
+        "multiplier": 1.22,
+        "blocked": true
+      }
+    ],
+    "starts": [
+      "Z01",
+      "Z10",
+      "Z06",
+      "Z04",
+      "Z07"
+    ],
+    "events": []
+  },
+  "algorithm": "Greedy + Hill Climbing",
+  "status": "Stalled",
+  "metrics": {
+    "total_scooters": 175,
+    "active_vans": 0,
+    "zones": 10,
+    "makespan": null,
+    "last_activity": 0.0,
+    "total_distance": 0.0,
+    "remaining_imbalance": 13,
+    "progress": 0.0,
+    "deadline_met": false,
+    "replannings": 0,
+    "capacity_violations": 0,
+    "planning_ms": 0.06299999949987978,
+    "fleet_utilization": 0.0
+  },
+  "deadline": 180,
+  "allocation_plans": [
+    {
+      "time": 0.0,
+      "reason": "Initial allocation",
+      "routes": [
+        {
+          "van": "V1",
+          "projected_start": "Z01",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": []
+        },
+        {
+          "van": "V2",
+          "projected_start": "Z10",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": []
+        },
+        {
+          "van": "V3",
+          "projected_start": "Z06",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": []
+        },
+        {
+          "van": "V4",
+          "projected_start": "Z04",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": []
+        },
+        {
+          "van": "V5",
+          "projected_start": "Z07",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": []
+        }
+      ],
+      "inventory": {
+        "Z01": 51,
+        "Z02": 12,
+        "Z03": 20,
+        "Z04": 25,
+        "Z05": 14,
+        "Z06": 9,
+        "Z07": 4,
+        "Z08": 5,
+        "Z09": 35,
+        "Z10": 0
+      },
+      "targets": {
+        "Z01": 38,
+        "Z02": 12,
+        "Z03": 20,
+        "Z04": 25,
+        "Z05": 14,
+        "Z06": 9,
+        "Z07": 4,
+        "Z08": 5,
+        "Z09": 35,
+        "Z10": 13
+      },
+      "blocked_roads": [
+        "R11",
+        "R15"
+      ]
+    }
+  ],
+  "initial_inventory": {
+    "Z01": 51,
+    "Z02": 12,
+    "Z03": 20,
+    "Z04": 25,
+    "Z05": 14,
+    "Z06": 9,
+    "Z07": 4,
+    "Z08": 5,
+    "Z09": 35,
+    "Z10": 0
+  },
+  "final_inventory": {
+    "Z01": 51,
+    "Z02": 12,
+    "Z03": 20,
+    "Z04": 25,
+    "Z05": 14,
+    "Z06": 9,
+    "Z07": 4,
+    "Z08": 5,
+    "Z09": 35,
+    "Z10": 0
+  },
+  "targets": {
+    "Z01": 38,
+    "Z02": 12,
+    "Z03": 20,
+    "Z04": 25,
+    "Z05": 14,
+    "Z06": 9,
+    "Z07": 4,
+    "Z08": 5,
+    "Z09": 35,
+    "Z10": 13
+  },
+  "events": [
+    {
+      "time": 0.0,
+      "type": "Unreachable",
+      "message": "No reachable transfer remains. 13 scooters still needed."
+    }
+  ],
+  "route_sheets": [
+    {
+      "van": "V1",
+      "start": "Z01",
+      "end": "Z01",
+      "final_load": 0,
+      "km": 0.0,
+      "driving_minutes": 0.0,
+      "last_activity": 0.0,
+      "visited_zones": [],
+      "services": [],
+      "traversals": []
+    },
+    {
+      "van": "V2",
+      "start": "Z10",
+      "end": "Z10",
+      "final_load": 0,
+      "km": 0.0,
+      "driving_minutes": 0.0,
+      "last_activity": 0.0,
+      "visited_zones": [],
+      "services": [],
+      "traversals": []
+    },
+    {
+      "van": "V3",
+      "start": "Z06",
+      "end": "Z06",
+      "final_load": 0,
+      "km": 0.0,
+      "driving_minutes": 0.0,
+      "last_activity": 0.0,
+      "visited_zones": [],
+      "services": [],
+      "traversals": []
+    },
+    {
+      "van": "V4",
+      "start": "Z04",
+      "end": "Z04",
+      "final_load": 0,
+      "km": 0.0,
+      "driving_minutes": 0.0,
+      "last_activity": 0.0,
+      "visited_zones": [],
+      "services": [],
+      "traversals": []
+    },
+    {
+      "van": "V5",
+      "start": "Z07",
+      "end": "Z07",
+      "final_load": 0,
+      "km": 0.0,
+      "driving_minutes": 0.0,
+      "last_activity": 0.0,
+      "visited_zones": [],
+      "services": [],
+      "traversals": []
+    }
+  ]
+}

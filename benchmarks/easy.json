@@ -1,0 +1,138 @@
+{
+  "name": "Easy",
+  "seed": 42,
+  "period": "Morning",
+  "deadline": 180,
+  "zones": [
+    {
+      "id": "Z01",
+      "name": "West End",
+      "kind": "Residential",
+      "x": 0,
+      "y": 1.5,
+      "size": 1.042,
+      "current": 10,
+      "target": 53
+    },
+    {
+      "id": "Z02",
+      "name": "North Campus",
+      "kind": "University",
+      "x": 1.45,
+      "y": 1.9,
+      "size": 0.858,
+      "current": 28,
+      "target": 15
+    },
+    {
+      "id": "Z03",
+      "name": "Union Station",
+      "kind": "Transport hub",
+      "x": 3.3,
+      "y": 1.9,
+      "size": 0.933,
+      "current": 34,
+      "target": 26
+    },
+    {
+      "id": "Z04",
+      "name": "East Metro",
+      "kind": "Metro station",
+      "x": 4.8,
+      "y": 1.2,
+      "size": 0.917,
+      "current": 26,
+      "target": 26
+    },
+    {
+      "id": "Z05",
+      "name": "Civic Square",
+      "kind": "Business center",
+      "x": 2.5,
+      "y": 0,
+      "size": 1.071,
+      "current": 37,
+      "target": 18
+    },
+    {
+      "id": "Z06",
+      "name": "Market Hall",
+      "kind": "Shopping mall",
+      "x": 0,
+      "y": 0,
+      "size": 1.053,
+      "current": 15,
+      "target": 12
+    }
+  ],
+  "roads": [
+    {
+      "id": "R01",
+      "u": "Z01",
+      "v": "Z02",
+      "km": 1.8,
+      "base": 4.1,
+      "multiplier": 1.35,
+      "blocked": false
+    },
+    {
+      "id": "R02",
+      "u": "Z02",
+      "v": "Z03",
+      "km": 1.6,
+      "base": 3.8,
+      "multiplier": 1.45,
+      "blocked": false
+    },
+    {
+      "id": "R03",
+      "u": "Z03",
+      "v": "Z04",
+      "km": 1.5,
+      "base": 3.6,
+      "multiplier": 1.3,
+      "blocked": false
+    },
+    {
+      "id": "R04",
+      "u": "Z02",
+      "v": "Z05",
+      "km": 2.6,
+      "base": 6.3,
+      "multiplier": 1.4,
+      "blocked": false
+    },
+    {
+      "id": "R05",
+      "u": "Z05",
+      "v": "Z04",
+      "km": 2.4,
+      "base": 5.9,
+      "multiplier": 1.22,
+      "blocked": false
+    },
+    {
+      "id": "R06",
+      "u": "Z01",
+      "v": "Z06",
+      "km": 2.2,
+      "base": 5.3,
+      "multiplier": 1.35,
+      "blocked": false
+    },
+    {
+      "id": "R07",
+      "u": "Z06",
+      "v": "Z05",
+      "km": 3.2,
+      "base": 7.7,
+      "multiplier": 1.45,
+      "blocked": false
+    }
+  ],
+  "starts": [
+    "Z01",
+    "Z06"
+  ],
+  "events": []
+}

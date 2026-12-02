@@ -1,0 +1,1088 @@
+{
+  "scenario": {
+    "name": "Easy",
+    "seed": 42,
+    "period": "Morning",
+    "deadline": 180,
+    "zones": [
+      {
+        "id": "Z01",
+        "name": "West End",
+        "kind": "Residential",
+        "x": 0,
+        "y": 1.5,
+        "size": 1.042,
+        "current": 10,
+        "target": 53
+      },
+      {
+        "id": "Z02",
+        "name": "North Campus",
+        "kind": "University",
+        "x": 1.45,
+        "y": 1.9,
+        "size": 0.858,
+        "current": 28,
+        "target": 15
+      },
+      {
+        "id": "Z03",
+        "name": "Union Station",
+        "kind": "Transport hub",
+        "x": 3.3,
+        "y": 1.9,
+        "size": 0.933,
+        "current": 34,
+        "target": 26
+      },
+      {
+        "id": "Z04",
+        "name": "East Metro",
+        "kind": "Metro station",
+        "x": 4.8,
+        "y": 1.2,
+        "size": 0.917,
+        "current": 26,
+        "target": 26
+      },
+      {
+        "id": "Z05",
+        "name": "Civic Square",
+        "kind": "Business center",
+        "x": 2.5,
+        "y": 0,
+        "size": 1.071,
+        "current": 37,
+        "target": 18
+      },
+      {
+        "id": "Z06",
+        "name": "Market Hall",
+        "kind": "Shopping mall",
+        "x": 0,
+        "y": 0,
+        "size": 1.053,
+        "current": 15,
+        "target": 12
+      }
+    ],
+    "roads": [
+      {
+        "id": "R01",
+        "u": "Z01",
+        "v": "Z02",
+        "km": 1.8,
+        "base": 4.1,
+        "multiplier": 1.35,
+        "blocked": false
+      },
+      {
+        "id": "R02",
+        "u": "Z02",
+        "v": "Z03",
+        "km": 1.6,
+        "base": 3.8,
+        "multiplier": 1.45,
+        "blocked": false
+      },
+      {
+        "id": "R03",
+        "u": "Z03",
+        "v": "Z04",
+        "km": 1.5,
+        "base": 3.6,
+        "multiplier": 1.3,
+        "blocked": false
+      },
+      {
+        "id": "R04",
+        "u": "Z02",
+        "v": "Z05",
+        "km": 2.6,
+        "base": 6.3,
+        "multiplier": 1.4,
+        "blocked": false
+      },
+      {
+        "id": "R05",
+        "u": "Z05",
+        "v": "Z04",
+        "km": 2.4,
+        "base": 5.9,
+        "multiplier": 1.22,
+        "blocked": false
+      },
+      {
+        "id": "R06",
+        "u": "Z01",
+        "v": "Z06",
+        "km": 2.2,
+        "base": 5.3,
+        "multiplier": 1.35,
+        "blocked": false
+      },
+      {
+        "id": "R07",
+        "u": "Z06",
+        "v": "Z05",
+        "km": 3.2,
+        "base": 7.7,
+        "multiplier": 1.45,
+        "blocked": false
+      }
+    ],
+    "starts": [
+      "Z01",
+      "Z06",
+      "Z04",
+      "Z03",
+      "Z05"
+    ],
+    "events": []
+  },
+  "algorithm": "Greedy + Hill Climbing",
+  "status": "Balanced",
+  "metrics": {
+    "total_scooters": 150,
+    "active_vans": 0,
+    "zones": 6,
+    "makespan": 21.553,
+    "last_activity": 21.553,
+    "total_distance": 24.0,
+    "remaining_imbalance": 0,
+    "progress": 100.0,
+    "deadline_met": true,
+    "replannings": 0,
+    "capacity_violations": 0,
+    "planning_ms": 1.7490410100435838,
+    "fleet_utilization": 70.75395536584234
+  },
+  "deadline": 180,
+  "allocation_plans": [
+    {
+      "time": 0.0,
+      "reason": "Initial allocation",
+      "routes": [
+        {
+          "van": "V1",
+          "projected_start": "Z01",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": [
+            {
+              "zone": "Z02",
+              "delta": 10,
+              "path": [
+                "Z01",
+                "Z02"
+              ],
+              "minutes": 5.535,
+              "km": 1.8
+            },
+            {
+              "zone": "Z01",
+              "delta": -10,
+              "path": [
+                "Z02",
+                "Z01"
+              ],
+              "minutes": 5.535,
+              "km": 1.8
+            }
+          ]
+        },
+        {
+          "van": "V2",
+          "projected_start": "Z06",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": [
+            {
+              "zone": "Z06",
+              "delta": 3,
+              "path": [
+                "Z06"
+              ],
+              "minutes": 0.0,
+              "km": 0.0
+            },
+            {
+              "zone": "Z01",
+              "delta": -3,
+              "path": [
+                "Z06",
+                "Z01"
+              ],
+              "minutes": 7.155,
+              "km": 2.2
+            },
+            {
+              "zone": "Z02",
+              "delta": 3,
+              "path": [
+                "Z01",
+                "Z02"
+              ],
+              "minutes": 5.535,
+              "km": 1.8
+            },
+            {
+              "zone": "Z01",
+              "delta": -3,
+              "path": [
+                "Z02",
+                "Z01"
+              ],
+              "minutes": 5.535,
+              "km": 1.8
+            }
+          ]
+        },
+        {
+          "van": "V3",
+          "projected_start": "Z04",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": [
+            {
+              "zone": "Z05",
+              "delta": 9,
+              "path": [
+                "Z04",
+                "Z05"
+              ],
+              "minutes": 7.198,
+              "km": 2.4
+            },
+            {
+              "zone": "Z01",
+              "delta": -9,
+              "path": [
+                "Z05",
+                "Z02",
+                "Z01"
+              ],
+              "minutes": 14.354999999999999,
+              "km": 4.4
+            }
+          ]
+        },
+        {
+          "van": "V4",
+          "projected_start": "Z03",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": [
+            {
+              "zone": "Z03",
+              "delta": 8,
+              "path": [
+                "Z03"
+              ],
+              "minutes": 0.0,
+              "km": 0.0
+            },
+            {
+              "zone": "Z01",
+              "delta": -8,
+              "path": [
+                "Z03",
+                "Z02",
+                "Z01"
+              ],
+              "minutes": 11.045,
+              "km": 3.4000000000000004
+            }
+          ]
+        },
+        {
+          "van": "V5",
+          "projected_start": "Z05",
+          "ready": 0.0,
+          "initial_load": 0,
+          "legs": [
+            {
+              "zone": "Z05",
+              "delta": 10,
+              "path": [
+                "Z05"
+              ],
+              "minutes": 0.0,
+              "km": 0.0
+            },
+            {
+              "zone": "Z01",
+              "delta": -10,
+              "path": [
+                "Z05",
+                "Z02",
+                "Z01"
+              ],
+              "minutes": 14.354999999999999,
+              "km": 4.4
+            }
+          ]
+        }
+      ],
+      "inventory": {
+        "Z01": 10,
+        "Z02": 28,
+        "Z03": 34,
+        "Z04": 26,
+        "Z05": 37,
+        "Z06": 15
+      },
+      "targets": {
+        "Z01": 53,
+        "Z02": 15,
+        "Z03": 26,
+        "Z04": 26,
+        "Z05": 18,
+        "Z06": 12
+      },
+      "blocked_roads": []
+    }
+  ],
+  "initial_inventory": {
+    "Z01": 10,
+    "Z02": 28,
+    "Z03": 34,
+    "Z04": 26,
+    "Z05": 37,
+    "Z06": 15
+  },
+  "final_inventory": {
+    "Z01": 53,
+    "Z02": 15,
+    "Z03": 26,
+    "Z04": 26,
+    "Z05": 18,
+    "Z06": 12
+  },
+  "targets": {
+    "Z01": 53,
+    "Z02": 15,
+    "Z03": 26,
+    "Z04": 26,
+    "Z05": 18,
+    "Z06": 12
+  },
+  "events": [
+    {
+      "time": 0.0,
+      "type": "Van departure",
+      "message": "V1 left Z01 for Z02.",
+      "van": "V1",
+      "road": "R01"
+    },
+    {
+      "time": 0.0,
+      "type": "Scooter pickup",
+      "message": "V2 picked up 3 scooters at Market Hall.",
+      "van": "V2"
+    },
+    {
+      "time": 0.0,
+      "type": "Task completion",
+      "message": "V2 completed service at Z06.",
+      "van": "V2"
+    },
+    {
+      "time": 0.0,
+      "type": "Zone balanced",
+      "message": "Market Hall is balanced."
+    },
+    {
+      "time": 0.0,
+      "type": "Van departure",
+      "message": "V2 left Z06 for Z01.",
+      "van": "V2",
+      "road": "R06"
+    },
+    {
+      "time": 0.0,
+      "type": "Van departure",
+      "message": "V3 left Z04 for Z05.",
+      "van": "V3",
+      "road": "R05"
+    },
+    {
+      "time": 0.0,
+      "type": "Scooter pickup",
+      "message": "V4 picked up 8 scooters at Union Station.",
+      "van": "V4"
+    },
+    {
+      "time": 0.0,
+      "type": "Task completion",
+      "message": "V4 completed service at Z03.",
+      "van": "V4"
+    },
+    {
+      "time": 0.0,
+      "type": "Zone balanced",
+      "message": "Union Station is balanced."
+    },
+    {
+      "time": 0.0,
+      "type": "Van departure",
+      "message": "V4 left Z03 for Z02.",
+      "van": "V4",
+      "road": "R02"
+    },
+    {
+      "time": 0.0,
+      "type": "Scooter pickup",
+      "message": "V5 picked up 10 scooters at Civic Square.",
+      "van": "V5"
+    },
+    {
+      "time": 0.0,
+      "type": "Task completion",
+      "message": "V5 completed service at Z05.",
+      "van": "V5"
+    },
+    {
+      "time": 0.0,
+      "type": "Van departure",
+      "message": "V5 left Z05 for Z02.",
+      "van": "V5",
+      "road": "R04"
+    },
+    {
+      "time": 5.51,
+      "type": "Van arrival",
+      "message": "V4 arrived at Z02.",
+      "van": "V4",
+      "road": "R02"
+    },
+    {
+      "time": 5.51,
+      "type": "Van departure",
+      "message": "V4 left Z02 for Z01.",
+      "van": "V4",
+      "road": "R01"
+    },
+    {
+      "time": 5.535,
+      "type": "Van arrival",
+      "message": "V1 arrived at Z02.",
+      "van": "V1",
+      "road": "R01"
+    },
+    {
+      "time": 5.535,
+      "type": "Scooter pickup",
+      "message": "V1 picked up 10 scooters at North Campus.",
+      "van": "V1"
+    },
+    {
+      "time": 5.535,
+      "type": "Task completion",
+      "message": "V1 completed service at Z02.",
+      "van": "V1"
+    },
+    {
+      "time": 5.535,
+      "type": "Van departure",
+      "message": "V1 left Z02 for Z01.",
+      "van": "V1",
+      "road": "R01"
+    },
+    {
+      "time": 7.155,
+      "type": "Van arrival",
+      "message": "V2 arrived at Z01.",
+      "van": "V2",
+      "road": "R06"
+    },
+    {
+      "time": 7.155,
+      "type": "Scooter drop-off",
+      "message": "V2 delivered 3 scooters at West End.",
+      "van": "V2"
+    },
+    {
+      "time": 7.155,
+      "type": "Task completion",
+      "message": "V2 completed service at Z01.",
+      "van": "V2"
+    },
+    {
+      "time": 7.155,
+      "type": "Van departure",
+      "message": "V2 left Z01 for Z02.",
+      "van": "V2",
+      "road": "R01"
+    },
+    {
+      "time": 7.198,
+      "type": "Van arrival",
+      "message": "V3 arrived at Z05.",
+      "van": "V3",
+      "road": "R05"
+    },
+    {
+      "time": 7.198,
+      "type": "Scooter pickup",
+      "message": "V3 picked up 9 scooters at Civic Square.",
+      "van": "V3"
+    },
+    {
+      "time": 7.198,
+      "type": "Task completion",
+      "message": "V3 completed service at Z05.",
+      "van": "V3"
+    },
+    {
+      "time": 7.198,
+      "type": "Zone balanced",
+      "message": "Civic Square is balanced."
+    },
+    {
+      "time": 7.198,
+      "type": "Van departure",
+      "message": "V3 left Z05 for Z02.",
+      "van": "V3",
+      "road": "R04"
+    },
+    {
+      "time": 8.819999999999999,
+      "type": "Van arrival",
+      "message": "V5 arrived at Z02.",
+      "van": "V5",
+      "road": "R04"
+    },
+    {
+      "time": 8.819999999999999,
+      "type": "Van departure",
+      "message": "V5 left Z02 for Z01.",
+      "van": "V5",
+      "road": "R01"
+    },
+    {
+      "time": 11.045,
+      "type": "Van arrival",
+      "message": "V4 arrived at Z01.",
+      "van": "V4",
+      "road": "R01"
+    },
+    {
+      "time": 11.045,
+      "type": "Scooter drop-off",
+      "message": "V4 delivered 8 scooters at West End.",
+      "van": "V4"
+    },
+    {
+      "time": 11.045,
+      "type": "Task completion",
+      "message": "V4 completed service at Z01.",
+      "van": "V4"
+    },
+    {
+      "time": 11.07,
+      "type": "Van arrival",
+      "message": "V1 arrived at Z01.",
+      "van": "V1",
+      "road": "R01"
+    },
+    {
+      "time": 11.07,
+      "type": "Scooter drop-off",
+      "message": "V1 delivered 10 scooters at West End.",
+      "van": "V1"
+    },
+    {
+      "time": 11.07,
+      "type": "Task completion",
+      "message": "V1 completed service at Z01.",
+      "van": "V1"
+    },
+    {
+      "time": 12.690000000000001,
+      "type": "Van arrival",
+      "message": "V2 arrived at Z02.",
+      "van": "V2",
+      "road": "R01"
+    },
+    {
+      "time": 12.690000000000001,
+      "type": "Scooter pickup",
+      "message": "V2 picked up 3 scooters at North Campus.",
+      "van": "V2"
+    },
+    {
+      "time": 12.690000000000001,
+      "type": "Task completion",
+      "message": "V2 completed service at Z02.",
+      "van": "V2"
+    },
+    {
+      "time": 12.690000000000001,
+      "type": "Zone balanced",
+      "message": "North Campus is balanced."
+    },
+    {
+      "time": 12.690000000000001,
+      "type": "Van departure",
+      "message": "V2 left Z02 for Z01.",
+      "van": "V2",
+      "road": "R01"
+    },
+    {
+      "time": 14.354999999999999,
+      "type": "Van arrival",
+      "message": "V5 arrived at Z01.",
+      "van": "V5",
+      "road": "R01"
+    },
+    {
+      "time": 14.354999999999999,
+      "type": "Scooter drop-off",
+      "message": "V5 delivered 10 scooters at West End.",
+      "van": "V5"
+    },
+    {
+      "time": 14.354999999999999,
+      "type": "Task completion",
+      "message": "V5 completed service at Z01.",
+      "van": "V5"
+    },
+    {
+      "time": 16.018,
+      "type": "Van arrival",
+      "message": "V3 arrived at Z02.",
+      "van": "V3",
+      "road": "R04"
+    },
+    {
+      "time": 16.018,
+      "type": "Van departure",
+      "message": "V3 left Z02 for Z01.",
+      "van": "V3",
+      "road": "R01"
+    },
+    {
+      "time": 18.225,
+      "type": "Van arrival",
+      "message": "V2 arrived at Z01.",
+      "van": "V2",
+      "road": "R01"
+    },
+    {
+      "time": 18.225,
+      "type": "Scooter drop-off",
+      "message": "V2 delivered 3 scooters at West End.",
+      "van": "V2"
+    },
+    {
+      "time": 18.225,
+      "type": "Task completion",
+      "message": "V2 completed service at Z01.",
+      "van": "V2"
+    },
+    {
+      "time": 21.553,
+      "type": "Van arrival",
+      "message": "V3 arrived at Z01.",
+      "van": "V3",
+      "road": "R01"
+    },
+    {
+      "time": 21.553,
+      "type": "Scooter drop-off",
+      "message": "V3 delivered 9 scooters at West End.",
+      "van": "V3"
+    },
+    {
+      "time": 21.553,
+      "type": "Task completion",
+      "message": "V3 completed service at Z01.",
+      "van": "V3"
+    },
+    {
+      "time": 21.553,
+      "type": "Zone balanced",
+      "message": "West End is balanced."
+    },
+    {
+      "time": 21.553,
+      "type": "City balanced",
+      "message": "Rebalancing completed."
+    }
+  ],
+  "route_sheets": [
+    {
+      "van": "V1",
+      "start": "Z01",
+      "end": "Z01",
+      "final_load": 0,
+      "km": 3.6,
+      "driving_minutes": 11.07,
+      "last_activity": 11.07,
+      "visited_zones": [
+        "Z02",
+        "Z01"
+      ],
+      "services": [
+        {
+          "time": 5.535,
+          "zone": "Z02",
+          "delta": 10,
+          "load_after": 10,
+          "path": [
+            "Z01",
+            "Z02"
+          ],
+          "edge_ids": [
+            "R01"
+          ],
+          "minutes": 5.535,
+          "km": 1.8
+        },
+        {
+          "time": 11.07,
+          "zone": "Z01",
+          "delta": -10,
+          "load_after": 0,
+          "path": [
+            "Z02",
+            "Z01"
+          ],
+          "edge_ids": [
+            "R01"
+          ],
+          "minutes": 5.535,
+          "km": 1.8
+        }
+      ],
+      "traversals": [
+        {
+          "road": "R01",
+          "u": "Z01",
+          "v": "Z02",
+          "entered": 0.0,
+          "arrived": 5.535,
+          "minutes": 5.535,
+          "km": 1.8
+        },
+        {
+          "road": "R01",
+          "u": "Z02",
+          "v": "Z01",
+          "entered": 5.535,
+          "arrived": 11.07,
+          "minutes": 5.535,
+          "km": 1.8
+        }
+      ]
+    },
+    {
+      "van": "V2",
+      "start": "Z06",
+      "end": "Z01",
+      "final_load": 0,
+      "km": 5.8,
+      "driving_minutes": 18.225,
+      "last_activity": 18.225,
+      "visited_zones": [
+        "Z06",
+        "Z01",
+        "Z02",
+        "Z01"
+      ],
+      "services": [
+        {
+          "time": 0.0,
+          "zone": "Z06",
+          "delta": 3,
+          "load_after": 3,
+          "path": [
+            "Z06"
+          ],
+          "edge_ids": [],
+          "minutes": 0,
+          "km": 0
+        },
+        {
+          "time": 7.155,
+          "zone": "Z01",
+          "delta": -3,
+          "load_after": 0,
+          "path": [
+            "Z06",
+            "Z01"
+          ],
+          "edge_ids": [
+            "R06"
+          ],
+          "minutes": 7.155,
+          "km": 2.2
+        },
+        {
+          "time": 12.690000000000001,
+          "zone": "Z02",
+          "delta": 3,
+          "load_after": 3,
+          "path": [
+            "Z01",
+            "Z02"
+          ],
+          "edge_ids": [
+            "R01"
+          ],
+          "minutes": 5.535000000000001,
+          "km": 1.8
+        },
+        {
+          "time": 18.225,
+          "zone": "Z01",
+          "delta": -3,
+          "load_after": 0,
+          "path": [
+            "Z02",
+            "Z01"
+          ],
+          "edge_ids": [
+            "R01"
+          ],
+          "minutes": 5.535,
+          "km": 1.8
+        }
+      ],
+      "traversals": [
+        {
+          "road": "R06",
+          "u": "Z06",
+          "v": "Z01",
+          "entered": 0.0,
+          "arrived": 7.155,
+          "minutes": 7.155,
+          "km": 2.2
+        },
+        {
+          "road": "R01",
+          "u": "Z01",
+          "v": "Z02",
+          "entered": 7.155,
+          "arrived": 12.690000000000001,
+          "minutes": 5.535000000000001,
+          "km": 1.8
+        },
+        {
+          "road": "R01",
+          "u": "Z02",
+          "v": "Z01",
+          "entered": 12.690000000000001,
+          "arrived": 18.225,
+          "minutes": 5.535,
+          "km": 1.8
+        }
+      ]
+    },
+    {
+      "van": "V3",
+      "start": "Z04",
+      "end": "Z01",
+      "final_load": 0,
+      "km": 6.8,
+      "driving_minutes": 21.553,
+      "last_activity": 21.553,
+      "visited_zones": [
+        "Z05",
+        "Z01"
+      ],
+      "services": [
+        {
+          "time": 7.198,
+          "zone": "Z05",
+          "delta": 9,
+          "load_after": 9,
+          "path": [
+            "Z04",
+            "Z05"
+          ],
+          "edge_ids": [
+            "R05"
+          ],
+          "minutes": 7.198,
+          "km": 2.4
+        },
+        {
+          "time": 21.553,
+          "zone": "Z01",
+          "delta": -9,
+          "load_after": 0,
+          "path": [
+            "Z05",
+            "Z02",
+            "Z01"
+          ],
+          "edge_ids": [
+            "R04",
+            "R01"
+          ],
+          "minutes": 14.355,
+          "km": 4.4
+        }
+      ],
+      "traversals": [
+        {
+          "road": "R05",
+          "u": "Z04",
+          "v": "Z05",
+          "entered": 0.0,
+          "arrived": 7.198,
+          "minutes": 7.198,
+          "km": 2.4
+        },
+        {
+          "road": "R04",
+          "u": "Z05",
+          "v": "Z02",
+          "entered": 7.198,
+          "arrived": 16.018,
+          "minutes": 8.82,
+          "km": 2.6
+        },
+        {
+          "road": "R01",
+          "u": "Z02",
+          "v": "Z01",
+          "entered": 16.018,
+          "arrived": 21.553,
+          "minutes": 5.535,
+          "km": 1.8
+        }
+      ]
+    },
+    {
+      "van": "V4",
+      "start": "Z03",
+      "end": "Z01",
+      "final_load": 0,
+      "km": 3.4000000000000004,
+      "driving_minutes": 11.045,
+      "last_activity": 11.045,
+      "visited_zones": [
+        "Z03",
+        "Z01"
+      ],
+      "services": [
+        {
+          "time": 0.0,
+          "zone": "Z03",
+          "delta": 8,
+          "load_after": 8,
+          "path": [
+            "Z03"
+          ],
+          "edge_ids": [],
+          "minutes": 0,
+          "km": 0
+        },
+        {
+          "time": 11.045,
+          "zone": "Z01",
+          "delta": -8,
+          "load_after": 0,
+          "path": [
+            "Z03",
+            "Z02",
+            "Z01"
+          ],
+          "edge_ids": [
+            "R02",
+            "R01"
+          ],
+          "minutes": 11.045,
+          "km": 3.4000000000000004
+        }
+      ],
+      "traversals": [
+        {
+          "road": "R02",
+          "u": "Z03",
+          "v": "Z02",
+          "entered": 0.0,
+          "arrived": 5.51,
+          "minutes": 5.51,
+          "km": 1.6
+        },
+        {
+          "road": "R01",
+          "u": "Z02",
+          "v": "Z01",
+          "entered": 5.51,
+          "arrived": 11.045,
+          "minutes": 5.535,
+          "km": 1.8
+        }
+      ]
+    },
+    {
+      "van": "V5",
+      "start": "Z05",
+      "end": "Z01",
+      "final_load": 0,
+      "km": 4.4,
+      "driving_minutes": 14.354999999999999,
+      "last_activity": 14.354999999999999,
+      "visited_zones": [
+        "Z05",
+        "Z01"
+      ],
+      "services": [
+        {
+          "time": 0.0,
+          "zone": "Z05",
+          "delta": 10,
+          "load_after": 10,
+          "path": [
+            "Z05"
+          ],
+          "edge_ids": [],
+          "minutes": 0,
+          "km": 0
+        },
+        {
+          "time": 14.354999999999999,
+          "zone": "Z01",
+          "delta": -10,
+          "load_after": 0,
+          "path": [
+            "Z05",
+            "Z02",
+            "Z01"
+          ],
+          "edge_ids": [
+            "R04",
+            "R01"
+          ],
+          "minutes": 14.354999999999999,
+          "km": 4.4
+        }
+      ],
+      "traversals": [
+        {
+          "road": "R04",
+          "u": "Z05",
+          "v": "Z02",
+          "entered": 0.0,
+          "arrived": 8.819999999999999,
+          "minutes": 8.819999999999999,
+          "km": 2.6
+        },
+        {
+          "road": "R01",
+          "u": "Z02",
+          "v": "Z01",
+          "entered": 8.819999999999999,
+          "arrived": 14.354999999999999,
+          "minutes": 5.535,
+          "km": 1.8
+        }
+      ]
+    }
+  ]
+}

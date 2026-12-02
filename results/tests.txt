@@ -1,0 +1,17 @@
+Python 3.12.14
+.................................................................... [ 88%]
+.........                                                                [100%]
+77 passed, 1012 subtests passed in 2.06s
+Evaluated 100/1000 cases
+Evaluated 200/1000 cases
+Evaluated 300/1000 cases
+Evaluated 400/1000 cases
+Evaluated 500/1000 cases
+Evaluated 600/1000 cases
+Evaluated 700/1000 cases
+Evaluated 800/1000 cases
+Evaluated 900/1000 cases
+Evaluated 1000/1000 cases
+Verified 2000/2000 complete solutions. Saved results to results/shared_v2
+Supplied visualizer: complete, 8.00 min and 4.90 km verified
+Browser: shared case loaded, manual R03 closure, balanced run, and fleet comparison verified
