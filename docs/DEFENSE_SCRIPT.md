@@ -4,7 +4,7 @@ Speaking slots are provisional. Put each verified contribution on slide 3. Repla
 
 ## 0:00–0:30 · Introduction · Speaker 1 · slide 1
 
-“Good morning. We are [confirmed team name]. Our project is ScooterFlow. During a working day, riders leave scooters in different parts of a city. We use a small fleet of vans to move scooters to the places where people will need them next. Our demo shows what happens when a road closes while a van carries scooters.”
+“Good morning. We are [confirmed team name]. Our project is ScooterRebalancing. During a working day, riders leave scooters in different parts of a city. We use a small fleet of vans to move scooters to the places where people will need them next. Our demo shows what happens when a road closes while a van carries scooters.”
 
 ## 0:30–1:30 · Problem and system · Speaker 2 · slides 2–5
 
@@ -44,4 +44,4 @@ Speaking slots are provisional. Put each verified contribution on slide 3. Repla
 
 ## 9:00–9:30 · Conclusion · Speaker 1 · slide 12
 
-“ScooterFlow turns station shortages into van routes. It preserves stock when a road closes and recomputes routes from the position the driver can actually reach. The repository link and shared benchmark outputs are on this slide. Thank you. We are ready for questions.”
+“ScooterRebalancing turns station shortages into van routes. It preserves stock when a road closes and recomputes routes from the position the driver can actually reach. The repository link and shared benchmark outputs are on this slide. Thank you. We are ready for questions.”

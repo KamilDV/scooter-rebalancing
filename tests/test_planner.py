@@ -4,8 +4,8 @@ from math import inf
 import networkx as nx
 import pytest
 
-from scooterflow.city import PERIODS, SCENARIOS, apply_period, generate, graph_from, resize_fleet, validate
-from scooterflow.planner import evaluate_plan, exact_tiny, plan_routes, ucs
+from scooter_rebalancing.city import PERIODS, SCENARIOS, apply_period, generate, graph_from, resize_fleet, validate
+from scooter_rebalancing.planner import evaluate_plan, exact_tiny, plan_routes, ucs
 
 
 def inputs(s):

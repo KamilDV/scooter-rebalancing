@@ -1,11 +1,11 @@
-"""ScooterFlow command-line simulator and experiment runner."""
+"""ScooterRebalancing command-line simulator and experiment runner."""
 import argparse
 import json
 from pathlib import Path
 
-from scooterflow.benchmark import fleet_comparison, load_scenario, run_suite, write_json
-from scooterflow.city import SCENARIOS, generate
-from scooterflow.engine import Engine, GREEDY, HILL
+from scooter_rebalancing.benchmark import fleet_comparison, load_scenario, run_suite, write_json
+from scooter_rebalancing.city import SCENARIOS, generate
+from scooter_rebalancing.engine import Engine, GREEDY, HILL
 
 
 def main():
@@ -22,7 +22,7 @@ def main():
         sub = commands.add_parser(name, help="Run one city" if name == "simulate" else "Compare 2–5 vans")
         source = sub.add_mutually_exclusive_group()
         source.add_argument("--scenario", choices=SCENARIOS, default="Medium")
-        source.add_argument("--input", type=Path, help="Import a ScooterFlow scenario JSON")
+        source.add_argument("--input", type=Path, help="Import a ScooterRebalancing scenario JSON")
         sub.add_argument("--algorithm", choices=("greedy", "hill"), default="hill")
         sub.add_argument("--seed", type=int, default=42)
         sub.add_argument("--out", type=Path, help="Where to save the complete JSON report")
@@ -34,7 +34,7 @@ def main():
         print(f"Saved {len(rows)} benchmark runs and {len(fleet)} fleet trials to {args.out}")
         return
     if args.command == "shared-benchmark":
-        from scooterflow.shared_suite import run_shared
+        from scooter_rebalancing.shared_suite import run_shared
         rows = run_shared(args.out, args.jobs)
         complete = sum(row["complete"] for row in rows)
         print(f"Verified {complete}/{len(rows)} complete solutions. Saved results to {args.out}")
@@ -47,7 +47,7 @@ def main():
         if args.solution:
             if scenario.get("source") != "benchmarks_v2" or args.input is None:
                 parser.error("--solution requires a raw benchmarks_v2 case supplied with --input")
-            from scooterflow.shared import solution_from_report
+            from scooter_rebalancing.shared import solution_from_report
             raw_case = json.loads(args.input.read_text(encoding="utf-8"))
             write_json(args.solution, solution_from_report(raw_case, payload))
     else:

@@ -4,9 +4,9 @@ from copy import deepcopy
 
 import pytest
 
-from scooterflow.benchmark import fleet_comparison, load_scenario, write_json
-from scooterflow.city import PERIODS, SCENARIOS, generate
-from scooterflow.engine import Engine, GREEDY, HILL
+from scooter_rebalancing.benchmark import fleet_comparison, load_scenario, write_json
+from scooter_rebalancing.city import PERIODS, SCENARIOS, generate
+from scooter_rebalancing.engine import Engine, GREEDY, HILL
 
 
 def two_districts():

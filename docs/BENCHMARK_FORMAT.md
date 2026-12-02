@@ -2,7 +2,7 @@
 
 ## Shared benchmark v2
 
-The app starts with the shared dataset. Select a case from the manifest or import a raw v2 file. ScooterFlow preserves the v2 station IDs, distinct directed road IDs, travel times, starts, deadline and events. Control cases without coordinates use a schematic layout for display.
+The app starts with the shared dataset. Select a case from the manifest or import a raw v2 file. ScooterRebalancing preserves the v2 station IDs, distinct directed road IDs, travel times, starts, deadline and events. Control cases without coordinates use a schematic layout for display.
 
 ```bash
 python run.py simulate --input shared/benchmarks_v2/cases/edge_closure_detour.json --solution detour.solution.json --out detour.report.json

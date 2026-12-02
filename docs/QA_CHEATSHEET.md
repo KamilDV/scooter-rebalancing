@@ -32,7 +32,7 @@
 30. **How are shared graphs different?** They have directed roads, independent times in each direction and junctions with no parking station.
 31. **How do you prove your paths were used?** Each stop includes executed road IDs. The evaluator checks the submitted edges in order.
 32. **Does offline replay alone prove live replanning?** The replay proves that explicit paths are legal at their entry times. The live demo supplies a manual incident to a running van.
-33. **Why is official reroute count zero in explicit mode?** The evaluator validates the submitted roads. It does not repair or reroute those legs. ScooterFlow reports its own replans.
+33. **Why is official reroute count zero in explicit mode?** The evaluator validates the submitted roads. It does not repair or reroute those legs. ScooterRebalancing reports its own replans.
 34. **What is your comparison baseline?** Our own greedy allocator with UCS and the same live simulation. The supplied archive has a separate reference method with automatic routing.
 35. **How did you test shortest paths?** We compare route costs and reachability with NetworkX on seeded cases.
 36. **What are the main benchmark results?** Both variants complete all 1,000 supplied cases. Mean distance is 67.14 km for our greedy plan and 59.42 km with hill climbing.

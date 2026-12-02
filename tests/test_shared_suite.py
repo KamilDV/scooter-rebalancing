@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from scooterflow.shared_suite import DATA, score_case
+from scooter_rebalancing.shared_suite import DATA, score_case
 
 
 @pytest.mark.parametrize("case_id", [

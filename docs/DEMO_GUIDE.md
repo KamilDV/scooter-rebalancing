@@ -25,6 +25,6 @@ Choose **Internal → Heavy traffic → Fleet Optimization → Compare fleets**.
 
 ## Independent benchmark visualizer
 
-Open [vizualizator.html](../shared/vizualizator.html) locally. Upload [edge_closure_detour.json](../shared/benchmarks_v2/cases/edge_closure_detour.json) as **Case JSON** and [our solution](../results/shared_v2/examples/edge_closure_detour.solution.json) as **Solution JSON**. The supplied evaluator and visualizer should show a complete run with **8.00 min**, **4.90 km** and zero remaining deficit. Press **Start** to play the supplied path. The console inside ScooterFlow is the place to show a closure chosen during the run.
+Open [vizualizator.html](../shared/vizualizator.html) locally. Upload [edge_closure_detour.json](../shared/benchmarks_v2/cases/edge_closure_detour.json) as **Case JSON** and [our solution](../results/shared_v2/examples/edge_closure_detour.solution.json) as **Solution JSON**. The supplied evaluator and visualizer should show a complete run with **8.00 min**, **4.90 km** and zero remaining deficit. Press **Start** to play the supplied path. The console inside ScooterRebalancing is the place to show a closure chosen during the run.
 
 If the live demo runs out of time, show the verified closure screenshot on slide 7 and use the case and solution pair for the independent replay.

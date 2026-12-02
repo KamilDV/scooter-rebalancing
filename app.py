@@ -1,4 +1,4 @@
-"""ScooterFlow dispatch console. Start with streamlit run app.py."""
+"""ScooterRebalancing dispatch console. Start with streamlit run app.py."""
 import json
 from html import escape
 from pathlib import Path
@@ -7,12 +7,12 @@ from time import monotonic
 import pandas as pd
 import streamlit as st
 
-from scooterflow.benchmark import fleet_comparison
-from scooterflow.city import PERIODS, SCENARIOS, generate, validate
-from scooterflow.engine import ALGORITHMS, HILL, Engine
-from scooterflow.visuals import BALANCED, DEFICIT, SURPLUS, city_map, fleet_chart, van_color
+from scooter_rebalancing.benchmark import fleet_comparison
+from scooter_rebalancing.city import PERIODS, SCENARIOS, generate, validate
+from scooter_rebalancing.engine import ALGORITHMS, HILL, Engine
+from scooter_rebalancing.visuals import BALANCED, DEFICIT, SURPLUS, city_map, fleet_chart, van_color
 
-st.set_page_config(page_title="ScooterFlow · Dispatch", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="ScooterRebalancing · Dispatch", layout="wide", initial_sidebar_state="expanded")
 st.markdown("""<style>
 :root {--muted:#aeb0b6;--rule:#333438;--accent:#fa2a55}
 header[data-testid="stHeader"] {background:transparent;height:2.7rem;pointer-events:none}
@@ -67,7 +67,7 @@ def shared_index():
 
 
 def load_shared(case_id):
-    from scooterflow.shared import convert_case
+    from scooter_rebalancing.shared import convert_case
     path = SHARED_DIR / shared_index()[case_id]
     return convert_case(json.loads(path.read_text(encoding="utf-8")))
 
@@ -109,7 +109,7 @@ def import_uploaded():
     try:
         raw = json.loads(file.getvalue())
         if isinstance(raw, dict) and raw.get("version") == 2:
-            from scooterflow.shared import convert_case
+            from scooter_rebalancing.shared import convert_case
             scenario = convert_case(raw)
         else:
             scenario = validate(raw)
@@ -263,7 +263,7 @@ with st.sidebar:
     st.markdown('<div class="brand"><span class="brandmark" aria-hidden="true">'
                 '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" '
                 'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
-                '<path d="M3 16h6l6-9h6M3 11h4m10 3h4"/></svg></span>ScooterFlow</div>', unsafe_allow_html=True)
+                '<path d="M3 16h6l6-9h6M3 11h4m10 3h4"/></svg></span>ScooterRebalancing</div>', unsafe_allow_html=True)
     datasets = (["Shared v2"] if (SHARED_DIR / "manifest.json").is_file() else []) + ["Internal"]
     if "imported" in state:
         datasets.append("Imported JSON")

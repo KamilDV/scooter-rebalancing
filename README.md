@@ -1,6 +1,6 @@
-# ScooterFlow
+# ScooterRebalancing
 
-ScooterFlow dispatches vans to move shared scooters between city zones before the next demand period. The offline Streamlit dashboard runs the same simulation as the command-line benchmarks. It presents both the proposed transfers and the roads the vans actually used.
+ScooterRebalancing dispatches vans to move shared scooters between city zones before the next demand period. The offline Streamlit dashboard runs the same simulation as the command-line benchmarks. It presents both the proposed transfers and the roads the vans actually used.
 
 ## Installation and launch
 
@@ -9,7 +9,7 @@ Use Python 3.11 or newer. Install dependencies once while connected. The demo us
 **macOS or Linux**
 
 ```bash
-cd ScooterFlow
+cd scooter-rebalancing
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -19,7 +19,7 @@ streamlit run app.py
 **Windows PowerShell**
 
 ```powershell
-cd ScooterFlow
+cd scooter-rebalancing
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m streamlit run app.py
@@ -45,7 +45,7 @@ python run.py benchmark --out results
 python run.py simulate --scenario Medium --seed 42 --algorithm hill
 ```
 
-The [shared v2 results](results/shared_v2/summary.csv) cover 1,000 supplied cases with two ScooterFlow algorithms. Both completed all 1,000 within the given time windows using explicit road IDs. The mean distance went from **67.14 km** for ScooterFlow's Greedy to **59.42 km** with Hill Climbing. Mean makespan went from **50.53 min** to **50.46 min**. This compares the two ScooterFlow variants. At case level, distance fell on 888 cases, tied on 88 and increased on 24 after scheduled closures.
+The [shared v2 results](results/shared_v2/summary.csv) cover 1,000 supplied cases with two ScooterRebalancing algorithms. Both completed all 1,000 within the given time windows using explicit road IDs. The mean distance went from **67.14 km** for ScooterRebalancing's Greedy to **59.42 km** with Hill Climbing. Mean makespan went from **50.53 min** to **50.46 min**. This compares the two ScooterRebalancing variants. At case level, distance fell on 888 cases, tied on 88 and increased on 24 after scheduled closures.
 
 The [internal results](results/summary.csv) and [fleet comparisons](results/fleet.csv) exercise difficult and infeasible situations. The demo uses a manual closure as a separate live check. [Demo guide](docs/DEMO_GUIDE.md)
 
@@ -72,12 +72,12 @@ The [Russian algorithm guide](docs/ALGORITHMS_EXPLAINED_RU.md) gives worked exam
 
 | Path | Responsibility |
 |---|---|
-| `app.py`, `scooterflow/visuals.py` | Streamlit controls, city map, fleet view and event log |
-| `scooterflow/city.py` | Inputs, weekday profiles, JSON validation and graph construction |
-| `scooterflow/planner.py` | Path search, allocation, route validation and local optimization |
-| `scooterflow/engine.py` | Event clock, immutable in-flight crossings, inventory and route sheets |
-| `scooterflow/benchmark.py`, `scooterflow/shared_suite.py`, `run.py` | Batch runs, fleet comparison and CLI |
-| `scooterflow/shared.py`, `shared/` | v2 adapter, supplied manifest, evaluator and visualizer |
+| `app.py`, `scooter_rebalancing/visuals.py` | Streamlit controls, city map, fleet view and event log |
+| `scooter_rebalancing/city.py` | Inputs, weekday profiles, JSON validation and graph construction |
+| `scooter_rebalancing/planner.py` | Path search, allocation, route validation and local optimization |
+| `scooter_rebalancing/engine.py` | Event clock, immutable in-flight crossings, inventory and route sheets |
+| `scooter_rebalancing/benchmark.py`, `scooter_rebalancing/shared_suite.py`, `run.py` | Batch runs, fleet comparison and CLI |
+| `scooter_rebalancing/shared.py`, `shared/` | v2 adapter, supplied manifest, evaluator and visualizer |
 | `benchmarks/`, `results/` | Reproducible inputs, measured outputs and test evidence |
 | `tests/` | Core, simulation and interface tests |
 | `docs/`, `presentation/` | Defense, team registration and editable submission materials |
